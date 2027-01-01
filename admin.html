@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7b285a">
+    <title>Administración | Farmasi con Yessenia</title>
+       <link rel="stylesheet" href="styles.css?v=8">
+
+    <script type="module" src="admin.js?v=8"></script>
+
+</head>
+
+<body>
+
+        <!-- PANTALLA DE INICIO DE SESIÓN -->
+    <div id="pantallaLogin" style="max-width: 380px; margin: 60px auto; padding: 25px; background: #fff; border-radius: 12px; border: 1px solid #ebd3de; box-shadow: 0 4px 14px rgba(181,105,133,0.1); text-align: center;">
+        <div style="font-size: 2rem;">🌸</div>
+        <h2 style="color: #9e5470; margin-bottom: 5px;">Farmasi con Yessenia</h2>
+        <p style="color: #7a6a71; font-size: 0.9rem; margin-bottom: 20px;">Acceso exclusivo administración</p>
+        
+        <input type="email" id="loginCorreo" placeholder="Correo electrónico" style="width: 100%; margin-bottom: 12px; padding: 10px; border: 1px solid #ebd3de; border-radius: 8px; box-sizing: border-box;">
+        <input type="password" id="loginClave" placeholder="Contraseña" style="width: 100%; margin-bottom: 16px; padding: 10px; border: 1px solid #ebd3de; border-radius: 8px; box-sizing: border-box;">
+        
+        <button type="button" id="btnIniciarSesion" style="width: 100%; padding: 10px; background: #c87d98; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Entrar al panel</button>
+        <p id="mensajeLogin" style="color: #b03a48; font-size: 0.85rem; margin-top: 10px;"></p>
+    </div>
+
+    <header class="encabezado" id="encabezadoAdmin" style="display: none;">
+        <div class="marca-tienda">
+            <div class="marca-icono">🌸</div>
+            <div>
+                <h1>Farmasi con Yessenia</h1>
+                <p>Panel de administración</p>
+            </div>
+        </div>
+        <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: flex-end;">
+            <button type="button" id="btnCambiarClave" style="background: #f7e9ef; color: #82435b; border: 1px solid #ebd3de; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px;">🔑 Cambiar contraseña</button>
+            <button type="button" id="btnCerrarSesion" style="background: #b03a48; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px;">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="panel-admin" id="contenidoAdmin" style="display: none;">
+
+
+        <nav id="menuAdmin" class="menu-admin">
+            <button type="button" data-pestana="productos">Productos</button>
+            <button type="button" data-pestana="categorias">Categorías</button>
+            <button type="button" data-pestana="clientes">Clientes y ventas</button>
+            <button type="button" data-pestana="inventario">Inventario</button>
+            <button type="button" data-pestana="historiales">Historiales</button>
+            <button type="button" data-pestana="pedidos">Pedidos</button>
+        </nav>
+
+       <!-- PRODUCTOS -->
+
+        <section id="seccion-productos" class="seccion-admin">
+            <h2>Administración de productos</h2>
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Foto de portada de la tienda</h3>
+                </div>
+
+                <label for="fotoPortada">Seleccionar imagen de portada</label>
+                <input type="file" id="fotoPortada" accept="image/*">
+                
+                <div style="margin-top: 10px;">
+                    <img id="vistaPreviaPortada" src="" alt="Portada actual" style="display:none; max-width: 100%; max-height: 180px; border-radius: 8px; object-fit: cover;">
+                </div>
+
+                <div style="margin-top: 10px; display: flex; gap: 10px;">
+                    <button type="button" id="guardarPortada">Guardar portada</button>
+                    <button type="button" id="eliminarPortada" style="background-color: #b03a48;">Eliminar portada</button>
+                </div>
+            </div>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Agregar nuevo producto</h3>
+                </div>
+
+                <label for="nombre">Nombre del producto</label>
+                <input type="text" id="nombre" placeholder="Nombre del producto">
+
+                <label for="precio">Precio de venta (₡)</label>
+                <input type="number" id="precio" min="0" step="1" placeholder="Ejemplo: 8500">
+
+                <label for="cantidad">Cantidad inicial</label>
+                <input type="number" id="cantidad" min="0" step="1" placeholder="Cantidad disponible">
+
+                <label for="categoriaProducto">Categoría</label>
+                <select id="categoriaProducto">
+                    <option value="">Seleccioná una categoría</option>
+                </select>
+
+                <label for="descripcionProducto">Descripción breve del producto</label>
+                <textarea id="descripcionProducto" rows="3" placeholder="Ej: Hidrata profundamente, ideal para piel seca..."></textarea>
+
+                <label for="fotoProducto">Foto del producto</label>
+                <input type="file" id="fotoProducto" accept="image/*">
+                <img id="vistaPreviaFoto" src="" alt="Vista previa" style="display:none; max-width: 150px; margin-top: 10px; border-radius: 8px;">
+
+                <button type="button" id="guardarProducto">Guardar producto</button>
+
+                <p>Los productos registrados aparecerán en el inventario.</p>
+            </div>
+        </section>
+
+        <!-- CATEGORÍAS -->
+
+        <section id="seccion-categorias" class="seccion-admin">
+            <h2>Administración de categorías</h2>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Agregar categoría</h3>
+                </div>
+
+                <label for="nombreCategoria">Nombre de la categoría</label>
+                <input type="text" id="nombreCategoria" placeholder="Ejemplo: Maquillaje">
+
+                <button type="button" id="guardarCategoria">Guardar categoría</button>
+            </div>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Categorías registradas</h3>
+                </div>
+
+                <div id="listaCategoriasAdmin">Cargando categorías...</div>
+            </div>
+        </section>
+
+        <!-- CLIENTES Y VENTAS -->
+
+        <section id="seccion-clientes" class="seccion-admin">
+            <h2>Clientes y ventas</h2>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Registrar nuevo cliente</h3>
+                </div>
+
+                <label for="nombreCliente">Nombre del cliente</label>
+                <input type="text" id="nombreCliente" placeholder="Nombre completo">
+
+                <label for="telefonoCliente">Teléfono</label>
+                <input type="tel" id="telefonoCliente" placeholder="Número de teléfono">
+
+                <button type="button" id="guardarCliente">Guardar cliente</button>
+            </div>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Clientes registrados</h3>
+                </div>
+
+                <label for="buscarCliente">Buscar cliente</label>
+                <input type="search" id="buscarCliente" placeholder="Buscar por nombre o teléfono">
+
+                <div id="listaClientes">Cargando clientes...</div>
+            </div>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Registrar abono</h3>
+                </div>
+
+                <label for="clienteAbono">Seleccionar cliente</label>
+                <select id="clienteAbono">
+                    <option value="">Seleccioná un cliente</option>
+                </select>
+
+                <label for="montoAbono">Monto del abono</label>
+                <input type="number" id="montoAbono" min="1" placeholder="Monto en colones">
+
+                <label for="descripcionAbono">Motivo u observación</label>
+                <input type="text" id="descripcionAbono" placeholder="Detalle del abono">
+
+                <button type="button" id="registrarAbono">Registrar abono</button>
+            </div>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Registrar venta</h3>
+                </div>
+
+                <label for="clienteCompra">Cliente</label>
+                <select id="clienteCompra">
+                    <option value="">Seleccioná un cliente</option>
+                </select>
+
+                <label for="productoCompra">Producto</label>
+                <select id="productoCompra">
+                    <option value="">Seleccioná un producto</option>
+                </select>
+
+                <label for="cantidadCompra">Cantidad</label>
+                <input type="number" id="cantidadCompra" min="1" value="1">
+
+                <button type="button" id="agregarProductoCompra">Agregar producto</button>
+
+                <div id="carritoCompra"></div>
+
+                <h3 id="totalCompra">Total: ₡0</h3>
+                <label for="abonoInicialCompra">Abono inicial del cliente (₡) — dejar en 0 si es a crédito</label>
+                <input type="number" id="abonoInicialCompra" min="0" value="0" placeholder="Monto que paga hoy">
+
+                <button type="button" id="registrarCompra">Registrar venta</button>
+            </div>
+        </section>
+
+        <!-- INVENTARIO -->
+
+        <section id="seccion-inventario" class="seccion-admin">
+            <h2>Movimientos de inventario</h2>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Registrar movimiento</h3>
+                </div>
+
+                <label for="productoMovimiento">Producto</label>
+                <select id="productoMovimiento">
+                    <option value="">Seleccioná un producto</option>
+                </select>
+
+                <label for="tipoMovimiento">Tipo de movimiento</label>
+                <select id="tipoMovimiento">
+                    <option value="entrada">Entrada</option>
+                    <option value="salida">Salida</option>
+                </select>
+
+                <label for="cantidadMovimiento">Cantidad</label>
+                <input type="number" id="cantidadMovimiento" min="1" placeholder="Cantidad">
+
+                <label for="motivoMovimiento">Motivo</label>
+                <input type="text" id="motivoMovimiento" placeholder="Detalle del movimiento">
+
+                <button type="button" id="registrarMovimiento">Registrar movimiento</button>
+            </div>
+        </section>
+
+        <!-- LISTA DE INVENTARIO -->
+
+        <section id="seccion-lista-inventario" class="seccion-admin">
+            <h2>Productos en inventario</h2>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Listado de productos</h3>
+                </div>
+
+                <label for="buscarProducto">Buscar producto</label>
+                <input type="search" id="buscarProducto" placeholder="Buscar por nombre o categoría">
+
+                <div id="listaProductos">Cargando inventario...</div>
+            </div>
+        </section>
+
+        <!-- HISTORIAL DE CLIENTES -->
+
+        <section id="seccion-historial-clientes" class="seccion-admin">
+            <h2>Historial de clientes</h2>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Movimientos de cuentas</h3>
+                </div>
+
+                <div id="historialClientes">Cargando historial...</div>
+            </div>
+        </section>
+
+        <!-- HISTORIAL DE INVENTARIO -->
+
+        <section id="seccion-historial-inventario" class="seccion-admin">
+            <h2>Historial de inventario</h2>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Movimientos registrados</h3>
+                </div>
+
+                <div id="historialMovimientos">Cargando historial...</div>
+            </div>
+        </section>
+
+        <!-- PEDIDOS -->
+
+        <section id="seccion-pedidos" class="seccion-admin">
+            <h2>Pedidos de la tienda</h2>
+
+            <div class="bloque-admin">
+                <div class="encabezado-seccion-admin">
+                    <h3>Pedidos recibidos</h3>
+                </div>
+
+                <div id="listaPedidos">Cargando pedidos...</div>
+            </div>
+        </section>
+
+    </main>
+
+        <footer class="pie-pagina" id="pieAdmin" style="display: none;">
+        <h3>Farmasi con Yessenia</h3>
+        <p>Panel de administración</p>
+    </footer>
+
+
+</body>
+</html>
