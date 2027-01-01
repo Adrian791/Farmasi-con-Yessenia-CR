@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c87d98">
+    <meta name="description" content="Farmasi con Yessenia. Descubre productos de belleza, cuidado personal y bienestar.">
+    <title>Farmasi con Yessenia</title>
+   <link rel="stylesheet" href="styles.css?v=2">
+    <script type="module" src="app.js"></script>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="marca-tienda">
+            <div class="marca-icono">🌸</div>
+            <div>
+                <h1>Farmasi con Yessenia</h1>
+                <p>Tu belleza, bienestar y cuidado personal</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENÚ PRINCIPAL -->
+    <nav class="menu-tienda">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#productos">Productos</a>
+
+        <button type="button" id="abrirCarrito" class="enlace-carrito">
+            🛒 Mi carrito
+            <span id="contadorCarrito">0</span>
+        </button>
+    </nav>
+
+    <main>
+            <main>
+        <section id="inicio" class="portada">
+            <img id="imagenPortadaTienda" src="" alt="Portada Farmasi con Yessenia" style="display:none; width:100%; max-height:380px; object-fit:cover; border-radius:12px; margin-bottom:16px;">
+            <div class="contenido-portada">
+                <h2>Bienvenida a Farmasi con Yessenia</h2>
+                <p>Productos de belleza, cuidado personal y bienestar.</p>
+                <a href="#productos">Explorar productos</a>
+            </div>
+        </section>
+
+
+       <!-- PORTADA -->
+<section class="portada" id="inicio">
+    <img
+        id="imagenPortada"
+        src=""
+        alt="Portada de Farmasi con Yessenia"
+        hidden
+    >
+</section>
+<!-- CATEGORÍAS -->
+<section class="categorias" id="categorias">
+    <h2>Explorá nuestras categorías</h2>
+    <p>Encontrá fácilmente lo que estás buscando</p>
+    <div id="listaCategorias" class="lista-categorias"></div>
+</section>
+
+
+        <!-- PRODUCTOS -->
+        <section class="seccion-productos" id="productos">
+
+            <div class="encabezado-seccion">
+                <h2>Nuestros productos</h2>
+                <p>Descubrí todos los productos disponibles.</p>
+            </div>
+
+            <div class="busqueda-productos">
+                <input
+                    type="search"
+                    id="buscadorProductos"
+                    placeholder="Buscar productos..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div id="catalogo" class="catalogo-productos">
+                <!-- Los productos se cargan desde Firebase -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL DE DETALLE DEL PRODUCTO -->
+    <div id="modalProducto" class="modal-producto" hidden>
+
+        <div class="contenido-modal-producto">
+
+            <button
+                type="button"
+                id="cerrarModal"
+                aria-label="Cerrar ventana"
+            >
+                ×
+            </button>
+
+            <img
+                id="imagenDetalleProducto"
+                src=""
+                alt="Imagen del producto"
+            >
+
+            <h2 id="nombreDetalleProducto"></h2>
+
+            <p id="precioDetalleProducto"></p>
+
+            <p id="existenciaDetalleProducto"></p>
+
+            <label for="cantidadDetalleProducto">
+                Cantidad:
+            </label>
+
+            <input
+                type="number"
+                id="cantidadDetalleProducto"
+                min="1"
+                value="1"
+            >
+
+            <button
+                type="button"
+                id="agregarAlCarrito"
+                class="boton-principal"
+            >
+                Agregar al carrito
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- CARRITO DE COMPRAS -->
+    <section id="carrito" class="seccion-carrito" hidden>
+
+        <div class="encabezado-carrito">
+
+            <div>
+                <h2>🛒 Mi carrito</h2>
+                <p id="resumenUnidades">0 productos</p>
+            </div>
+
+            <button type="button" id="cerrarCarrito">
+                Cerrar ×
+            </button>
+
+        </div>
+
+        <div class="contenido-carrito">
+
+            <div id="listaCarrito">
+                <!-- Los productos seleccionados aparecen aquí -->
+            </div>
+
+            <h3 id="totalCarrito">
+                Total: ₡0
+            </h3>
+
+                        <h3>Datos para realizar el pedido</h3>
+
+            <label for="nombreCliente">
+                Nombre completo
+            </label>
+
+            <input
+                type="text"
+                id="nombreCliente"
+                placeholder="Escribí tu nombre"
+                autocomplete="name"
+            >
+
+            <label for="telefonoCliente">
+                Número de teléfono
+            </label>
+
+            <input
+                type="tel"
+                id="telefonoCliente"
+                placeholder="Tu número de teléfono"
+                autocomplete="tel"
+            >
+
+            <label for="formaPagoCliente">
+                Forma de pago
+            </label>
+
+            <select id="formaPagoCliente" style="width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #ebd3de;">
+                <option value="contado">Pago de contado (Monto total)</option>
+                <option value="credito">A crédito (Pago después)</option>
+                <option value="abono">Dar un abono inicial</option>
+            </select>
+
+            <div id="bloqueAbonoCliente" hidden style="margin-bottom: 12px;">
+                <label for="montoAbonoCliente">
+                    Monto que abonás hoy (₡)
+                </label>
+                <input
+                    type="number"
+                    id="montoAbonoCliente"
+                    min="1"
+                    placeholder="Ejemplo: 5000"
+                >
+            </div>
+
+            <p id="avisoCarrito"></p>
+
+            <button type="button" id="enviarPedido">
+                Enviar pedido por WhatsApp
+            </button>
+
+            <button type="button" id="vaciarCarrito">
+                Vaciar carrito
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+
+        <h3>Farmasi con Yessenia</h3>
+
+        <p>
+            Belleza, cuidado personal y bienestar.
+        </p>
+
+        <p>
+            Gracias por visitarnos.
+        </p>
+
+    </footer>
+    </footer>
+
+        <!-- BOTÓN FLOTANTE DE WHATSAPP PARA CONSULTAS -->
+    <a
+        id="btnWhatsAppFlotante"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Consultar por WhatsApp"
+        title="¿Tenés dudas? Escribinos por WhatsApp"
+        style="position: fixed; bottom: 20px; right: 20px; width: 58px; height: 58px; background-color: #25D366; color: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.22); z-index: 9999; text-decoration: none; font-size: 30px;"
+    >
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 28.8l6.564-1.722a12.74 12.74 0 0 0 6.34 1.682h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.714 12.714 0 0 0 16.004 3.2zm0 23.396h-.004a10.62 10.62 0 0 1-5.414-1.482l-.388-.23-3.896 1.022 1.04-3.798-.252-.402a10.59 10.59 0 0 1-1.628-5.706c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.106 7.518 3.116a10.566 10.566 0 0 1 3.112 7.52c0 5.864-4.77 10.632-10.634 10.632zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.294-.106-.506-.16-.72.16-.214.32-.826 1.04-1.012 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
